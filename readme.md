@@ -1,41 +1,64 @@
-# Titanic Classification Project
+# TitanicPredictor
 
-**Author:** O.Sree chakra reddy  
-**Roll Number:** 23f3003224  
-**Institution:** IIT Madras
+Predicts who survived the Titanic from seven passenger attributes, using a random forest.
 
-## Overview
-This project uses the Titanic dataset to build a machine learning model that predicts passenger survival. A Random Forest Classifier is used with preprocessing steps including missing value imputation and categorical encoding.
+<!-- demo:start -->
+[![Watch the demo of TitanicPredictor](https://sreechakra180.github.io/project-videos/titanic-classification-project/thumb.jpg)](https://sreechakra180.github.io/project-videos/titanic-classification-project/)
 
-## Dataset
-Columns used:
-- Pclass
-- Sex
-- Age
-- SibSp
-- Parch
-- Fare
-- Embarked
+**[Watch the video](https://sreechakra180.github.io/project-videos/titanic-classification-project/)** (3:04, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/titanic-classification-project/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
-## Model
-- Algorithm: Random Forest Classifier
-- Train/Test Split: 80/20
-- Evaluation Metric: Classification Report
+**Status:** Completed - runs end to end on the bundled dataset
+<!-- demo:end -->
 
-## Results
-          precision    recall  f1-score   support
+## The problem
 
-       0       0.83      0.87      0.85       105
-       1       0.80      0.74      0.77        74
+A compact, reproducible example of the full tabular workflow: missing values, categorical encoding, a held-out split and per-class metrics.
 
-accuracy                           0.82       179
+## What it does
 
-macro avg 0.81 0.80 0.81 179
-weighted avg 0.81 0.82 0.81 179
+- Most-frequent imputation for Age and Embarked
+- Label encoding for Sex and Embarked
+- 80/20 split with a fixed random seed
+- Per-class precision, recall and F1 report
 
-![alt text](image.png)
+## How it works
 
-## Files
-- `titanic.csv`: The dataset used
-- `titanic_model.py`: Python script for preprocessing, training and evaluation
-- `README.md`: This file
+```mermaid
+flowchart LR
+    n00["titanic.csv<br/>Passenger records"]
+    n10["Select + impute<br/>7 features, most-frequent fill"]
+    n20["Encode<br/>Sex and Embarked to integers"]
+    n30["Random forest<br/>100 trees, seed 42"]
+    n40["Report<br/>Precision, recall, F1"]
+    n00 --> n10
+    n10 --> n20
+    n20 --> n30
+    n30 --> n40
+```
+
+| Part | Where | What it does |
+|---|---|---|
+| Pipeline | `titanic model.py` | Load, impute, encode, split, train, evaluate |
+| Dataset | `titanic.csv` | Passenger records with the Survived label |
+
+## Design decisions
+
+- Random forest: works on mixed-scale features without normalisation
+- Fixed seed: the printed metrics are reproducible
+- One script rather than a package: the pipeline is short enough to read top to bottom
+
+## Run it
+
+```
+pip install pandas scikit-learn
+python "titanic model.py"
+```
+
+## Built with
+
+Python, pandas, scikit-learn, RandomForest
+
+## Known limits
+
+- Single split with default hyperparameters: no cross-validation or grid search in the code
+- The imputer is fitted before the split, so a little information leaks from the test rows
