@@ -5,7 +5,7 @@ Predicts who survived the Titanic from seven passenger attributes, using a rando
 <!-- demo:start -->
 [![Watch the demo of TitanicPredictor](https://sreechakra180.github.io/project-videos/titanic-classification-project/thumb.jpg)](https://sreechakra180.github.io/project-videos/titanic-classification-project/)
 
-**[Watch the video](https://sreechakra180.github.io/project-videos/titanic-classification-project/)** (3:23, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/titanic-classification-project/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+**[Watch the video](https://sreechakra180.github.io/project-videos/titanic-classification-project/)** (3:23, AI voice) · [Google Drive](https://drive.google.com/file/d/1FzwCbR-9IwN2zDv9u6HFwp6ZU0w2Xijv/view) · **[MP4 file](https://sreechakra180.github.io/project-videos/titanic-classification-project/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
 **Status:** Completed - runs end to end on the bundled dataset
 <!-- demo:end -->
